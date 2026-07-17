@@ -1,12 +1,13 @@
 import mysql.connector
-import pandas as pd 
+import pandas as pd
+import os
 from datetime import datetime
 
 conn = mysql.connector.connect(
-    host = "localhost",
-    user = "root",
-    password ="MYSQL_PASSWORD",
-    database = "prajwal"
+    host="localhost",
+    user="root",
+    password=os.environ.get("MYSQL_PASSWORD"),
+    database="prajwal"
 )
 
 premium_user = """WITH max_date AS (
